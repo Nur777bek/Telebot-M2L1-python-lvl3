@@ -41,5 +41,17 @@ def attack(message):
     else:
         bot.replay_to(message, "Нужно написать команду /attack в ответ на сообщение того, кого хотите атаковать")
 
+@bot.message_handler(commands=['feed'])
+def feed(message):
+    my_username = message.from_user.username
+    if my_username not in Pokemon.pokemons.keys():
+            bot.reply_to(message, "У вас нет покемона")
+            return
+    my_pokemon = Pokemon.pokemons[my_username]
+
+    result = my_pokemon.feed()
+    bot.reply_to(message, result)
+
+
 bot.infinity_polling(none_stop=True)
 

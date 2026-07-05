@@ -1,5 +1,5 @@
 from random import randint
-
+from datetime import datetime, timedelta
 import requests
 
 
@@ -14,12 +14,22 @@ class Pokemon:
         self.img = self.get_img()
         self.name = self.get_name()
 
-        self.hp = 30
-        self.attack = randint(2,6)
+        self.hp = 20
+        self.attack = 5
 
         Pokemon.pokemons[pokemon_trainer] = self
 
-    def attack_pokemon(self,enemy):
+    def feed(self, feed_interval = 20, hp_increase = 10 ):
+        current_time = datetime.now()  
+        delta_time = timedelta(minutes=feed_interval)
+        if (current_time - self.last_feed_time) > delta_time:
+            self.hp += hp_increase
+            self.last_feed_time = current_time
+            return f"Здоровье покемона увеличено. Текущее здоровье: {self.hp}"
+        else:
+            return f"Следующее время кормления покемона: {current_time+delta_time}"
+    
+    def attack(self,enemy):
         if self.hp <= 0 and enemy <= 0:
             return "Вы или враг уже проиграли!"
 
